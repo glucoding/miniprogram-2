@@ -1,0 +1,76 @@
+<!--cart.wxml-->
+<!-- 购物车页面 -->
+<view class="page">
+  <!-- 购物车列表 -->
+  <scroll-view class="cart-content" scroll-y="true">
+    <view wx:if="{{cartItems.length > 0}}" class="cart-list">
+      <view wx:for="{{cartItems}}" wx:key="id" class="cart-item">
+        <!-- 选择框 -->
+        <view class="checkbox-wrapper" bindtap="onToggleSelect" data-id="{{item.id}}">
+          <view class="checkbox {{item.selected ? 'checked' : ''}}">
+            <text wx:if="{{item.selected}}" class="check-icon">✓</text>
+          </view>
+        </view>
+        
+        <!-- 商品信息 -->
+        <view class="product-info" bindtap="onProductTap" data-id="{{item.product_id}}">
+          <image class="product-image" src="{{item.product.main_image}}" mode="aspectFill"></image>
+          <view class="product-details">
+            <text class="product-name">{{item.product.name}}</text>
+            <view class="product-price">
+              <text class="current-price">¥{{item.product.price}}</text>
+              <text wx:if="{{item.product.original_price}}" class="original-price">¥{{item.product.original_price}}</text>
+            </view>
+            <text class="stock-info">库存{{item.product.stock}}件</text>
+          </view>
+        </view>
+        
+        <!-- 数量控制 -->
+        <view class="quantity-control">
+          <view class="quantity-btn {{item.quantity <= 1 ? 'disabled' : ''}}" bindtap="onDecreaseQuantity" data-id="{{item.id}}">-</view>
+          <text class="quantity">{{item.quantity}}</text>
+          <view class="quantity-btn {{item.quantity >= item.product.stock ? 'disabled' : ''}}" bindtap="onIncreaseQuantity" data-id="{{item.id}}">+</view>
+        </view>
+        
+        <!-- 删除按钮 -->
+        <view class="delete-btn" bindtap="onDeleteItem" data-id="{{item.id}}">
+          <text class="delete-icon">🗑️</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{cartItems.length === 0}}" class="empty-cart">
+      <image class="empty-image" src="https://via.placeholder.com/200x200/f0f0f0/999999?text=购物车为空" mode="aspectFit"></image>
+      <text class="empty-text">购物车是空的</text>
+      <button class="go-shopping-btn" bindtap="onGoShopping">去逛逛</button>
+    </view>
+  </scroll-view>
+  
+  <!-- 底部操作栏 -->
+  <view wx:if="{{cartItems.length > 0}}" class="bottom-bar">
+    <!-- 全选 -->
+    <view class="select-all" bindtap="onToggleSelectAll">
+      <view class="checkbox {{allSelected ? 'checked' : ''}}">
+        <text wx:if="{{allSelected}}" class="check-icon">✓</text>
+      </view>
+      <text class="select-all-text">全选</text>
+    </view>
+    
+    <!-- 总价 -->
+    <view class="total-price">
+      <text class="total-label">合计：</text>
+      <text class="total-amount">¥{{totalPrice}}</text>
+    </view>
+    
+    <!-- 结算按钮 -->
+    <button 
+      class="checkout-btn {{selectedCount > 0 ? 'active' : 'disabled'}}" 
+      bindtap="onCheckout"
+      disabled="{{selectedCount === 0}}"
+    >
+      结算({{selectedCount}})
+    </button>
+  </view>
+</view>
+

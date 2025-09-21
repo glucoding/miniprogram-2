@@ -1,0 +1,5 @@
+<!--order-confirm.wxml-->
+<view class="page">
+  <text>订单确认页面</text>
+</view>
+

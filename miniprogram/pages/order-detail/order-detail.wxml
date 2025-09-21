@@ -1,0 +1,5 @@
+<!--order-detail.wxml-->
+<view class="page">
+  <text>订单详情页面</text>
+</view>
+

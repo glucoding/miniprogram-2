@@ -1,0 +1,121 @@
+<!--index.wxml-->
+<!-- 草莓电商小程序首页 -->
+<view class="page">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="onSearchTap">
+      <text class="search-placeholder">搜索新鲜草莓...</text>
+      <text class="search-icon">🔍</text>
+    </view>
+    <view class="user-avatar" bindtap="{{userInfo ? '' : 'onLogin'}}">
+      <image wx:if="{{userInfo}}" class="avatar" src="{{userInfo.avatar_url}}" mode="aspectFill"></image>
+      <text wx:else class="login-text">登录</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section">
+    <swiper class="banner-swiper" indicator-dots="{{banners.length > 1}}" autoplay="{{banners.length > 1}}" interval="3000" duration="500" bindchange="onBannerChange">
+      <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-index="{{index}}">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="banner-title">{{item.title}}</view>
+      </swiper-item>
+    </swiper>
+    <!-- 轮播图指示器 -->
+    <view wx:if="{{banners.length > 1}}" class="banner-indicators">
+      <view wx:for="{{banners}}" wx:key="id" class="indicator {{currentBanner === index ? 'active' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="category-section">
+    <view class="section-title">商品分类</view>
+    <view class="category-grid">
+      <view wx:for="{{categories}}" wx:key="id" class="category-item" bindtap="onCategoryTap" data-id="{{item.id}}">
+        <image class="category-image" src="{{item.image}}" mode="aspectFill"></image>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门商品 -->
+  <view wx:if="{{hotProducts.length > 0}}" class="product-section">
+    <view class="section-header">
+      <text class="section-title">🔥 热门商品</text>
+      <text class="more-btn" bindtap="onViewMoreHot">查看更多 ></text>
+    </view>
+    <scroll-view class="product-scroll" scroll-x="true" show-scrollbar="{{false}}">
+      <view class="product-list">
+        <view wx:for="{{hotProducts}}" wx:key="id" class="product-item" bindtap="onProductTap" data-id="{{item.id}}">
+          <image class="product-image" src="{{item.main_image}}" mode="aspectFill"></image>
+          <view class="product-info">
+            <text class="product-name">{{item.name}}</text>
+            <view class="product-price">
+              <text class="current-price">¥{{item.price}}</text>
+              <text wx:if="{{item.original_price}}" class="original-price">¥{{item.original_price}}</text>
+            </view>
+            <text class="sales-count">已售{{item.sales_count}}件</text>
+          </view>
+          <view wx:if="{{item.is_hot}}" class="hot-badge">热</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 新品推荐 -->
+  <view wx:if="{{newProducts.length > 0}}" class="product-section">
+    <view class="section-header">
+      <text class="section-title">✨ 新品推荐</text>
+      <text class="more-btn" bindtap="onViewMoreNew">查看更多 ></text>
+    </view>
+    <scroll-view class="product-scroll" scroll-x="true" show-scrollbar="{{false}}">
+      <view class="product-list">
+        <view wx:for="{{newProducts}}" wx:key="id" class="product-item" bindtap="onProductTap" data-id="{{item.id}}">
+          <image class="product-image" src="{{item.main_image}}" mode="aspectFill"></image>
+          <view class="product-info">
+            <text class="product-name">{{item.name}}</text>
+            <view class="product-price">
+              <text class="current-price">¥{{item.price}}</text>
+              <text wx:if="{{item.original_price}}" class="original-price">¥{{item.original_price}}</text>
+            </view>
+            <text class="sales-count">已售{{item.sales_count}}件</text>
+          </view>
+          <view wx:if="{{item.is_new}}" class="new-badge">新</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 推荐商品 -->
+  <view wx:if="{{recommendedProducts.length > 0}}" class="product-section">
+    <view class="section-header">
+      <text class="section-title">💝 为你推荐</text>
+      <text class="more-btn" bindtap="onViewMoreRecommended">查看更多 ></text>
+    </view>
+    <view class="product-grid">
+      <view wx:for="{{recommendedProducts}}" wx:key="id" class="product-card" bindtap="onProductTap" data-id="{{item.id}}">
+        <image class="product-image" src="{{item.main_image}}" mode="aspectFill"></image>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <view class="product-price">
+            <text class="current-price">¥{{item.price}}</text>
+            <text wx:if="{{item.original_price}}" class="original-price">¥{{item.original_price}}</text>
+          </view>
+          <text class="sales-count">已售{{item.sales_count}}件</text>
+        </view>
+        <view wx:if="{{item.is_hot}}" class="hot-badge">热</view>
+        <view wx:if="{{item.is_new}}" class="new-badge">新</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && hotProducts.length === 0 && newProducts.length === 0 && recommendedProducts.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无商品数据</text>
+  </view>
+</view>

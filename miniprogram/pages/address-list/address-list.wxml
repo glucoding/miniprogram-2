@@ -1,0 +1,5 @@
+<!--address-list.wxml-->
+<view class="page">
+  <text>地址列表页面</text>
+</view>
+

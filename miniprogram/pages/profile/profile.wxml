@@ -1,0 +1,111 @@
+<!--profile.wxml-->
+<!-- 个人中心页面 -->
+<view class="page">
+  <!-- 用户信息区域 -->
+  <view class="user-section">
+    <view class="user-bg">
+      <image class="bg-image" src="https://via.placeholder.com/750x300/ff6b6b/ffffff?text=莓好时光" mode="aspectFill"></image>
+    </view>
+    
+    <view class="user-info">
+      <view wx:if="{{userInfo}}" class="user-logged">
+        <image class="avatar" src="{{userInfo.avatar_url}}" mode="aspectFill"></image>
+        <view class="user-details">
+          <text class="nickname">{{userInfo.nickname}}</text>
+          <text class="phone">{{userInfo.phone || '未绑定手机号'}}</text>
+        </view>
+        <view class="edit-btn" bindtap="onEditProfile">
+          <text class="edit-icon">✏️</text>
+        </view>
+      </view>
+      
+      <view wx:else class="user-not-logged" bindtap="onLogin">
+        <image class="default-avatar" src="https://via.placeholder.com/120x120/f0f0f0/999999?text=头像" mode="aspectFill"></image>
+        <text class="login-text">点击登录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单统计 -->
+  <view wx:if="{{userInfo}}" class="order-stats">
+    <view class="stats-header">
+      <text class="stats-title">我的订单</text>
+      <text class="view-all" bindtap="onViewAllOrders">查看全部 ></text>
+    </view>
+    
+    <view class="stats-grid">
+      <view class="stats-item" bindtap="onViewOrders" data-status="1">
+        <view class="stats-icon">💰</view>
+        <text class="stats-label">待付款</text>
+        <view wx:if="{{orderStats.pending_payment > 0}}" class="stats-badge">{{orderStats.pending_payment}}</view>
+      </view>
+      
+      <view class="stats-item" bindtap="onViewOrders" data-status="2">
+        <view class="stats-icon">📦</view>
+        <text class="stats-label">待发货</text>
+        <view wx:if="{{orderStats.pending_shipment > 0}}" class="stats-badge">{{orderStats.pending_shipment}}</view>
+      </view>
+      
+      <view class="stats-item" bindtap="onViewOrders" data-status="3">
+        <view class="stats-icon">🚚</view>
+        <text class="stats-label">待收货</text>
+        <view wx:if="{{orderStats.pending_receipt > 0}}" class="stats-badge">{{orderStats.pending_receipt}}</view>
+      </view>
+      
+      <view class="stats-item" bindtap="onViewOrders" data-status="4">
+        <view class="stats-icon">⭐</view>
+        <text class="stats-label">待评价</text>
+        <view wx:if="{{orderStats.completed > 0}}" class="stats-badge">{{orderStats.completed}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <!-- 第一组菜单 -->
+    <view class="menu-group">
+      <view class="menu-item" bindtap="onViewOrders">
+        <view class="menu-icon">📋</view>
+        <text class="menu-label">我的订单</text>
+        <text class="menu-arrow">></text>
+      </view>
+      
+      <view class="menu-item" bindtap="onViewAddresses">
+        <view class="menu-icon">📍</view>
+        <text class="menu-label">收货地址</text>
+        <text class="menu-arrow">></text>
+      </view>
+      
+      <view class="menu-item" bindtap="onViewCoupons">
+        <view class="menu-icon">🎫</view>
+        <text class="menu-label">我的优惠券</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <!-- 第二组菜单 -->
+    <view class="menu-group">
+      <view class="menu-item" bindtap="onContactService">
+        <view class="menu-icon">💬</view>
+        <text class="menu-label">联系客服</text>
+        <text class="menu-arrow">></text>
+      </view>
+      
+      <view class="menu-item" bindtap="onAboutUs">
+        <view class="menu-icon">ℹ️</view>
+        <text class="menu-label">关于我们</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <!-- 第三组菜单 -->
+    <view wx:if="{{userInfo}}" class="menu-group">
+      <view class="menu-item" bindtap="onLogout">
+        <view class="menu-icon">🚪</view>
+        <text class="menu-label">退出登录</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+</view>
+

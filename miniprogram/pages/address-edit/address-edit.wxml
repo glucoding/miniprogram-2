@@ -1,0 +1,5 @@
+<!--address-edit.wxml-->
+<view class="page">
+  <text>地址编辑页面</text>
+</view>
+

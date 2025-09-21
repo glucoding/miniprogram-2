@@ -1,0 +1,34 @@
+{
+  "name": "strawberry-ecommerce-backend",
+  "version": "1.0.0",
+  "description": "Node.js backend for Strawberry E-commerce WeChat Mini-program",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "setup-test-data": "node scripts/setup_test_data.js",
+    "setup-db-only": "node scripts/setup_test_data.js --db-only",
+    "setup-images-only": "node scripts/setup_test_data.js --images-only",
+    "generate-images": "node scripts/generate_images.js"
+  },
+  "keywords": ["strawberry", "ecommerce", "wechat", "miniprogram", "nodejs"],
+  "author": "Strawberry Team",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.6.8",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "jsonwebtoken": "^9.0.2",
+    "koa": "^2.15.2",
+    "koa-bodyparser": "^4.4.1",
+    "koa-router": "^12.0.1",
+    "mysql2": "^3.9.3",
+    "sequelize": "^6.37.2",
+    "wechatpay-node-v3": "^1.2.0",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
